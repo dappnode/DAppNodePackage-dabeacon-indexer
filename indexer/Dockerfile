@@ -1,4 +1,4 @@
-ARG UPSTREAM_VERSION=latest
+ARG UPSTREAM_VERSION=v0.2.0
 FROM ghcr.io/dappnode/dabeacon_indexer:${UPSTREAM_VERSION}
 
 ARG NETWORK
