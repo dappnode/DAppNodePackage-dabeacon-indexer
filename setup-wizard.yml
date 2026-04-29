@@ -34,12 +34,13 @@ fields:
       type: environment
       name: BACKFILL_BEACON_URL
       service: indexer
-    title: Backfill beacon node URL (optional, archive-capable)
+    title: Archive beacon URL for historical data (strongly recommended)
     description: >-
-      Optional separate beacon node for historical backfill. Strongly
-      recommended if your selected consensus client isn't archive-capable,
-      because finalized rescans of older epochs need state that non-archive
-      nodes have pruned. Leave blank to share the inferred live URL.
+      REQUIRED for full historical coverage: provide an archive-capable beacon
+      endpoint here (for example a dedicated archive node). Non-archive beacon
+      nodes prune old state, so without an archive endpoint the indexer can
+      only backfill recent history. Leave blank only if you accept limited
+      history or your inferred live endpoint is already archive-capable.
     required: false
 
   - id: RUN_MODE
