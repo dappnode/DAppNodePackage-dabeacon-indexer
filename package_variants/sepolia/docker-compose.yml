@@ -1,0 +1,10 @@
+version: "3.5"
+services:
+  indexer:
+    build:
+      context: indexer
+      args:
+        NETWORK: sepolia
+    environment:
+      NETWORK: sepolia
+      EXPLORER_URL: "https://sepolia.beaconcha.in"

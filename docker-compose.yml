@@ -1,0 +1,42 @@
+version: "3.5"
+services:
+  indexer:
+    build:
+      context: indexer
+      args:
+        UPSTREAM_VERSION: v0.2.0
+        STAKER_SCRIPTS_VERSION: v0.1.2
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://dabeacon:dabeacon@postgres:5432/dabeacon
+      WEB_PORT: "80"
+      METRICS_PORT: "9090"
+      RUN_MODE: both
+      SCAN_MODE: auto
+      ENABLE_WEB3SIGNER_IMPORT: "true"
+      BACKFILL_BEACON_URL: ""
+      MAX_BACKFILL_DEPTH: ""
+      NON_CONTIGUOUS_BACKFILL: "true"
+      STATIC_VALIDATORS: ""
+      API_KEY: ""
+      EXPLORER_URL: "https://beaconcha.in"
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dabeacon
+      POSTGRES_PASSWORD: dabeacon
+      POSTGRES_DB: dabeacon
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dabeacon -d dabeacon"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data: {}

@@ -1,0 +1,10 @@
+version: "3.5"
+services:
+  indexer:
+    build:
+      context: indexer
+      args:
+        NETWORK: hoodi
+    environment:
+      NETWORK: hoodi
+      EXPLORER_URL: "https://hoodi.beaconcha.in"

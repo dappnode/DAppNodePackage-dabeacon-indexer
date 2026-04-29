@@ -1,0 +1,122 @@
+version: "2"
+fields:
+  - id: ENABLE_WEB3SIGNER_IMPORT
+    target:
+      type: environment
+      name: ENABLE_WEB3SIGNER_IMPORT
+      service: indexer
+    title: Auto-import validators from Web3Signer
+    description: >-
+      When enabled, the package queries the Web3Signer install for this
+      network and resolves each managed pubkey to a validator index via
+      the beacon node. The resolved set is combined with any indices
+      entered manually below.
+    enum:
+      - "true"
+      - "false"
+
+  - id: STATIC_VALIDATORS
+    target:
+      type: environment
+      name: STATIC_VALIDATORS
+      service: indexer
+    title: Additional validator indices
+    description: >-
+      Comma-separated list of validator indices to track in addition to the
+      Web3Signer-imported set (e.g. `123456,789012`). Useful when you want
+      to monitor validators that aren't signed by your local Web3Signer.
+    pattern: "^([0-9]+(,[0-9]+)*)?$"
+    patternErrorMessage: Must be a comma-separated list of validator indices, e.g. 123456,789012
+    required: false
+
+  - id: BACKFILL_BEACON_URL
+    target:
+      type: environment
+      name: BACKFILL_BEACON_URL
+      service: indexer
+    title: Backfill beacon node URL (optional, archive-capable)
+    description: >-
+      Optional separate beacon node for historical backfill. Strongly
+      recommended if your selected consensus client isn't archive-capable,
+      because finalized rescans of older epochs need state that non-archive
+      nodes have pruned. Leave blank to share the inferred live URL.
+    required: false
+
+  - id: RUN_MODE
+    target:
+      type: environment
+      name: RUN_MODE
+      service: indexer
+    title: Running mode
+    description: >-
+      `both` (recommended) runs live tracking and historical backfill
+      together. `live` runs only live tracking (no backfill). `backfill`
+      runs only historical backfill and exits when caught up.
+    enum:
+      - both
+      - live
+      - backfill
+
+  - id: MAX_BACKFILL_DEPTH
+    target:
+      type: environment
+      name: MAX_BACKFILL_DEPTH
+      service: indexer
+    title: Maximum backfill depth epoch (optional)
+    description: >-
+      Optional earliest epoch the backfill can start from. Leave blank for
+      unlimited depth.
+    pattern: "^[0-9]*$"
+    patternErrorMessage: Must be an epoch number (e.g. 320000) or empty
+    required: false
+    if:
+      RUN_MODE:
+        enum:
+          - both
+          - backfill
+
+  - id: NON_CONTIGUOUS_BACKFILL
+    target:
+      type: environment
+      name: NON_CONTIGUOUS_BACKFILL
+      service: indexer
+    title: Allow non-contiguous backfill
+    description: >-
+      When enabled, backfill scans missing historical epochs without requiring
+      a strictly contiguous range. This can help recover gaps after config
+      changes or interrupted runs.
+    enum:
+      - "true"
+      - "false"
+    if:
+      RUN_MODE:
+        enum:
+          - both
+          - backfill
+
+  - id: SCAN_MODE
+    target:
+      type: environment
+      name: SCAN_MODE
+      service: indexer
+    title: Attestation scan mode
+    description: >-
+      `auto` (recommended) picks the cheaper strategy based on the size of
+      the tracked set: `sparse` for ≤5 validators (rewards-driven, ~4–5 API
+      calls per epoch), `dense` otherwise (block-by-block, amortised across
+      many validators).
+    enum:
+      - auto
+      - sparse
+      - dense
+
+  - id: API_KEY
+    target:
+      type: environment
+      name: API_KEY
+      service: indexer
+    title: API key (optional)
+    description: >-
+      If set, UI requires API key for access
+    required: false
+    secret: true

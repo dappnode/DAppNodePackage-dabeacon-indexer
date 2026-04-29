@@ -1,0 +1,55 @@
+name: Main
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+      - v[0-9]+.[0-9]+.[0-9]+
+    paths-ignore:
+      - README.md
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    if: github.event_name != 'push'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: mainnet
+            variant: ""
+          - name: hoodi
+            variant: hoodi
+          - name: sepolia
+            variant: sepolia
+          - name: gnosis
+            variant: gnosis
+    name: Build test (${{ matrix.name }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build package
+        run: |
+          if [ -n "${{ matrix.variant }}" ]; then
+            npx @dappnode/dappnodesdk build --skip_save --variant "${{ matrix.variant }}"
+          else
+            npx @dappnode/dappnodesdk build --skip_save
+          fi
+
+  release:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    name: Release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Publish
+        run: npx @dappnode/dappnodesdk publish patch --dappnode_team_preset
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEVELOPER_ADDRESS: "0xf35960302a07022aba880dffaec2fdd64d5bf1c1"
