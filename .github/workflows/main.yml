@@ -18,11 +18,9 @@ jobs:
       matrix:
         include:
           - name: mainnet
-            variant: ""
+            variant: mainnet
           - name: hoodi
             variant: hoodi
-          - name: sepolia
-            variant: sepolia
           - name: gnosis
             variant: gnosis
     name: Build test (${{ matrix.name }})
@@ -32,12 +30,7 @@ jobs:
         with:
           node-version: 20
       - name: Build package
-        run: |
-          if [ -n "${{ matrix.variant }}" ]; then
-            npx @dappnode/dappnodesdk build --skip_save --variant "${{ matrix.variant }}"
-          else
-            npx @dappnode/dappnodesdk build --skip_save
-          fi
+        run: npx @dappnode/dappnodesdk build --skip_save --variant "${{ matrix.variant }}"
 
   release:
     runs-on: ubuntu-latest

@@ -8,3 +8,4 @@ services:
     environment:
       NETWORK: mainnet
       EXPLORER_URL: "https://beaconcha.in"
+      DATABASE_URL: postgres://dabeacon:dabeacon@postgres.dabeacon-indexer.dappnode:5432/dabeacon

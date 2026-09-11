@@ -10,7 +10,6 @@ Each variant under `package_variants/` produces a distinct DAppNode package:
 |---|---|
 | Ethereum mainnet | `dabeacon-indexer.dnp.dappnode.eth` |
 | Hoodi | `dabeacon-indexer-hoodi.dnp.dappnode.eth` |
-| Sepolia | `dabeacon-indexer-sepolia.dnp.dappnode.eth` |
 | Gnosis | `dabeacon-indexer-gnosis.dnp.dappnode.eth` |
 
 ## What it does

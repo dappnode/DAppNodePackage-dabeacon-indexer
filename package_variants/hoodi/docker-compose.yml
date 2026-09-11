@@ -8,3 +8,4 @@ services:
     environment:
       NETWORK: hoodi
       EXPLORER_URL: "https://hoodi.beaconcha.in"
+      DATABASE_URL: postgres://dabeacon:dabeacon@postgres.dabeacon-indexer-hoodi.dappnode:5432/dabeacon

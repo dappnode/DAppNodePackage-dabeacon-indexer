@@ -18,7 +18,7 @@ log() { echo "${LOG_PREFIX} $*" >&2; }
 # shellcheck disable=SC1091
 . /etc/profile.d/consensus_tools.sh
 
-SUPPORTED_NETWORKS="mainnet hoodi sepolia gnosis"
+SUPPORTED_NETWORKS="mainnet hoodi gnosis"
 
 if [ -z "${NETWORK:-}" ]; then
     log "ERROR: NETWORK is unset. This is a packaging bug."

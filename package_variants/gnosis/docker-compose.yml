@@ -8,3 +8,4 @@ services:
     environment:
       NETWORK: gnosis
       EXPLORER_URL: "https://beacon.gnosisscan.io"
+      DATABASE_URL: postgres://dabeacon:dabeacon@postgres.dabeacon-indexer-gnosis.dappnode:5432/dabeacon
