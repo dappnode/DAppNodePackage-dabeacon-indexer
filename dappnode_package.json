@@ -7,16 +7,22 @@
     },
     {
       "repo": "dappnode/staker-package-scripts",
-      "version": "v0.1.2",
+      "version": "v0.1.3",
       "arg": "STAKER_SCRIPTS_VERSION"
     }
   ],
-  "architectures": ["linux/amd64"],
+  "architectures": [
+    "linux/amd64"
+  ],
   "shortDescription": "Per-validator beacon-chain indexer with web UI",
   "description": "Indexes per-epoch attestation, proposal, and sync-committee outcomes and rewards for a tracked set of validators into Postgres, and serves a web UI + JSON API + live SSE stream. IMPORTANT: historical data requires an archive-capable beacon endpoint via BACKFILL_BEACON_URL (or another archive node); non-archive beacon nodes only provide recent history. Tracks validator indices auto-imported from Web3Signer and any additional indices configured statically.",
   "type": "service",
   "author": "DAppNode Association <admin@dappnode.io> (https://github.com/dappnode)",
-  "categories": ["Blockchain", "ETH2.0", "Monitoring"],
+  "categories": [
+    "Blockchain",
+    "ETH2.0",
+    "Monitoring"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/dappnode/DAppNodePackage-dabeacon-indexer.git"
